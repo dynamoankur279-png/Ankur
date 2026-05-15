@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chai & Chaska | Animated Experience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#120801;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:900;
+    background:linear-gradient(to right,#ff9d00,#ff3d00);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:500;
+    transition:0.4s;
+}
+
+nav a:hover{
+    color:#ff9800;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    position:relative;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+    linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop')
+    center/cover no-repeat;
+    animation:zoomBg 15s infinite alternate;
+}
+
+@keyframes zoomBg{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.15);
+    }
+}
+
+/* floating circles */
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,140,0,0.15);
+    animation:float 12s infinite linear;
+}
+
+.circle:nth-child(1){
+    width:250px;
+    height:250px;
+    top:10%;
+    left:5%;
+}
+
+.circle:nth-child(2){
+    width:180px;
+    height:180px;
+    bottom:10%;
+    right:10%;
+    animation-duration:10s;
+}
+
+.circle:nth-child(3){
+    width:120px;
+    height:120px;
+    top:65%;
+    left:25%;
+    animation-duration:7s;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px) rotate(0deg);
+    }
+    50%{
+        transform:translateY(-50px) rotate(180deg);
+    }
+    100%{
+        transform:translateY(0px) rotate(360deg);
+    }
+}
+
+.hero-content{
+    position:relative;
+    z-index:10;
+    animation:fadeIn 2s ease;
+}
+
+.hero-content h1{
+    font-size:5rem;
+    line-height:1.1;
+    margin-bottom:20px;
+    text-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+.hero-content span{
+    color:#ff9800;
+}
+
+.hero-content p{
+    max-width:750px;
+    margin:auto;
+    line-height:1.9;
+    font-size:1.2rem;
+    color:#eee;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:35px;
+    padding:16px 40px;
+    border-radius:50px;
+    text-decoration:none;
+    color:white;
+    background:linear-gradient(to right,#ff6a00,#ff9800);
+    font-weight:700;
+    transition:0.4s;
+    box-shadow:0 10px 25px rgba(255,115,0,0.4);
+}
+
+.btn:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 15px 35px rgba(255,115,0,0.6);
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= SECTION ================= */
+
+section{
+    padding:110px 8%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.title h2{
+    font-size:3rem;
+    margin-bottom:15px;
+    color:#ff9800;
+}
+
+.title p{
+    color:#ccc;
+}
+
+/* ================= CARDS ================= */
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:35px;
+}
+
+.card{
+    position:relative;
+    overflow:hidden;
+    border-radius:25px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.5s;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(45deg,transparent,rgba(255,255,255,0.08),transparent);
+    top:-100%;
+    left:-100%;
+    transition:0.7s;
+}
+
+.card:hover::before{
+    top:100%;
+    left:100%;
+}
+
+.card:hover{
+    transform:translateY(-15px) rotate(1deg);
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+}
+
+.card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card-content h3{
+    color:#ff9800;
+    margin-bottom:10px;
+    font-size:1.6rem;
+}
+
+.card-content p{
+    color:#ddd;
+    line-height:1.7;
+}
+
+.price{
+    display:inline-block;
+    margin-top:15px;
+    color:#ffcc80;
+    font-size:1.2rem;
+    font-weight:700;
+}
+
+/* ================= ABOUT ================= */
+
+.about{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    align-items:center;
+    gap:60px;
+}
+
+.about img{
+    width:100%;
+    border-radius:30px;
+    transform:perspective(1000px) rotateY(-10deg);
+    transition:0.6s;
+    box-shadow:0 25px 50px rgba(0,0,0,0.5);
+}
+
+.about img:hover{
+    transform:perspective(1000px) rotateY(0deg) scale(1.03);
+}
+
+.about-text h2{
+    font-size:3rem;
+    margin-bottom:20px;
+    color:#ff9800;
+}
+
+.about-text p{
+    line-height:1.9;
+    color:#ddd;
+    margin-bottom:20px;
+}
+
+/* ================= CONTACT ================= */
+
+.contact{
+    position:relative;
+    text-align:center;
+    padding:80px 30px;
+    border-radius:35px;
+    overflow:hidden;
+    background:linear-gradient(135deg,#2b1200,#5c2400);
+}
+
+.contact::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:radial-gradient(#ff9800,transparent 70%);
+    top:-200px;
+    right:-200px;
+    opacity:0.2;
+}
+
+.contact h2{
+    position:relative;
+    font-size:3rem;
+    margin-bottom:25px;
+    color:#ff9800;
+}
+
+.contact p{
+    position:relative;
+    margin:10px 0;
+    font-size:1.1rem;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#aaa;
+    background:black;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    nav{
+        display:none;
+    }
+
+    .hero-content h1{
+        font-size:3rem;
+    }
+
+    .title h2,
+    .about-text h2,
+    .contact h2{
+        font-size:2.2rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">☕ Chai & Chaska</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="hero-content">
+
+<h1>
+Feel The <span>Chaska</span><br>
+Taste The Magic
+</h1>
+
+<p>
+Experience premium chai, cheesy burgers, spicy noodles,
+and refreshing juices in a visually immersive café experience.
+</p>
+
+<a href="#menu" class="btn">Explore Menu</a>
+
+</div>
+<!-- =========================================
+     CHAI & CHASKA - ADVANCED ORDERING SYSTEM
+     Premium Food Ordering UI
+     Paste into your website
+========================================= -->
+
+<section class="order-system">
+
+  <div class="order-container">
+
+    <!-- LEFT SIDE -->
+    <div class="food-section">
+
+      <div class="section-title">
+        <h2>Order Your Favorite Food</h2>
+        <p>Fast delivery • Fresh food • Secure payment</p>
+      </div>
+
+      <div class="food-grid">
+
+        <!-- ITEM 1 -->
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="food-info">
+            <h3>Classic Veg Burger</h3>
+            <p>Cheese, lettuce, crispy patty & spicy sauce</p>
+
+            <div class="food-bottom">
+              <span>₹99</span>
+              <button onclick="addToCart('Classic Veg Burger',99)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 2 -->
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1520072959219-c595dc870360?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="food-info">
+            <h3>Chicken Burger</h3>
+            <p>Juicy crispy chicken burger with cheese</p>
+
+            <div class="food-bottom">
+              <span>₹149</span>
+              <button onclick="addToCart('Chicken Burger',149)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 3 -->
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="food-info">
+            <h3>Veg Hakka Noodles</h3>
+            <p>Street-style noodles with fresh vegetables</p>
+
+            <div class="food-bottom">
+              <span>₹119</span>
+              <button onclick="addToCart('Veg Hakka Noodles',119)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 4 -->
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="food-info">
+            <h3>Masala Chai</h3>
+            <p>Traditional Indian tea with rich spices</p>
+
+            <div class="food-bottom">
+              <span>₹30</span>
+              <button onclick="addToCart('Masala Chai',30)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 5 -->
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="food-info">
+            <h3>Mango Juice</h3>
+            <p>Fresh alphonso mango juice served chilled</p>
+
+            <div class="food-bottom">
+              <span>₹80</span>
+              <button onclick="addToCart('Mango Juice',80)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE CART -->
+    <div class="cart-section">
+
+      <div class="cart-header">
+        <h2>Your Order</h2>
+      </div>
+
+      <div id="cartItems" class="cart-items">
+        <p class="empty-cart">No items added yet</p>
+      </div>
+
+      <!-- BILL -->
+      <div class="bill-section">
+
+        <div class="bill-row">
+          <span>Item Total</span>
+          <span id="itemTotal">₹0</span>
+        </div>
+
+        <div class="bill-row">
+          <span>Delivery Fee</span>
+          <span>₹40</span>
+        </div>
+
+        <div class="bill-row">
+          <span>GST & Charges</span>
+          <span>₹20</span>
+        </div>
+
+        <div class="bill-row total">
+          <span>Total Amount</span>
+          <span id="grandTotal">₹0</span>
+        </div>
+
+      </div>
+
+      <!-- CUSTOMER DETAILS -->
+      <div class="customer-form">
+
+        <h3>Delivery Details</h3>
+
+        <input type="text" placeholder="Full Name">
+        <input type="tel" placeholder="Phone Number">
+        <textarea placeholder="Full Delivery Address"></textarea>
+
+      </div>
+
+      <!-- PAYMENT -->
+      <div class="payment-section">
+
+        <h3>Select Payment Method</h3>
+
+        <label class="payment-option">
+          <input type="radio" name="payment" checked>
+          <span>💳 Credit / Debit Card</span>
+        </label>
+
+        <label class="payment-option">
+          <input type="radio" name="payment">
+          <span>📱 UPI Payment</span>
+        </label>
+
+        <label class="payment-option">
+          <input type="radio" name="payment">
+          <span>💵 Cash on Delivery</span>
+        </label>
+
+      </div>
+
+      <!-- BUTTON -->
+      <button class="place-order-btn" onclick="placeOrder()">
+        Proceed To Payment
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#111;
+  color:#fff;
+}
+
+.order-system{
+  padding:60px 5%;
+  background:linear-gradient(to bottom,#111,#1b1b1b);
+}
+
+.order-container{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:40px;
+}
+
+/* LEFT */
+
+.section-title{
+  margin-bottom:40px;
+}
+
+.section-title h2{
+  font-size:42px;
+  color:#fff;
+}
+
+.section-title p{
+  color:#bbb;
+  margin-top:10px;
+}
+
+.food-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.food-card{
+  background:#1d1d1d;
+  border-radius:20px;
+  overflow:hidden;
+  transition:.4s;
+}
+
+.food-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 15px 30px rgba(255,152,0,.3);
+}
+
+.food-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.food-info{
+  padding:20px;
+}
+
+.food-info h3{
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.food-info p{
+  color:#aaa;
+  line-height:1.6;
+  margin-bottom:18px;
+}
+
+.food-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.food-bottom span{
+  color:#ff9800;
+  font-size:24px;
+  font-weight:700;
+}
+
+.food-bottom button{
+  padding:10px 18px;
+  border:none;
+  background:linear-gradient(45deg,#ff9800,#ff5722);
+  color:#fff;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+
+.food-bottom button:hover{
+  transform:scale(1.05);
+}
+
+/* CART */
+
+.cart-section{
+  background:#1b1b1b;
+  padding:30px;
+  border-radius:25px;
+  position:sticky;
+  top:20px;
+  height:max-content;
+  box-shadow:0 10px 25px rgba(0,0,0,.5);
+}
+
+.cart-header h2{
+  font-size:32px;
+  margin-bottom:25px;
+}
+
+.cart-items{
+  margin-bottom:25px;
+}
+
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:15px;
+  padding-bottom:10px;
+  border-bottom:1px solid #333;
+}
+
+.empty-cart{
+  color:#888;
+}
+
+.bill-section{
+  margin-top:20px;
+  border-top:1px solid #333;
+  padding-top:20px;
+}
+
+.bill-row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:15px;
+  color:#ddd;
+}
+
+.bill-row.total{
+  font-size:22px;
+  font-weight:700;
+  color:#ff9800;
+}
+
+.customer-form{
+  margin-top:35px;
+}
+
+.customer-form h3{
+  margin-bottom:20px;
+}
+
+.customer-form input,
+.customer-form textarea{
+  width:100%;
+  margin-bottom:15px;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#262626;
+  color:#fff;
+  font-size:15px;
+}
+
+.customer-form textarea{
+  height:90px;
+  resize:none;
+}
+
+.payment-section{
+  margin-top:25px;
+}
+
+.payment-section h3{
+  margin-bottom:20px;
+}
+
+.payment-option{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:#262626;
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:12px;
+  cursor:pointer;
+}
+
+.place-order-btn{
+  width:100%;
+  margin-top:30px;
+  padding:16px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(45deg,#ff9800,#ff5722);
+  color:#fff;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.place-order-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 25px rgba(255,152,0,.4);
+}
+
+/* MOBILE */
+
+@media(max-width:992px){
+
+  .order-container{
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .section-title h2{
+    font-size:32px;
+  }
+
+  .cart-header h2{
+    font-size:28px;
+  }
+
+}
+
+</style>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+function addToCart(name, price){
+
+  cart.push({name, price});
+
+  total += price;
+
+  updateCart();
+
+}
+
+function updateCart(){
+
+  const cartItems = document.getElementById("cartItems");
+
+  cartItems.innerHTML = "";
+
+  if(cart.length === 0){
+
+    cartItems.innerHTML =
+      '<p class="empty-cart">No items added yet</p>';
+
+    return;
+  }
+
+  cart.forEach(item => {
+
+    const div = document.createElement("div");
+
+    div.classList.add("cart-item");
+
+    div.innerHTML = `
+      <span>${item.name}</span>
+      <span>₹${item.price}</span>
+    `;
+
+    cartItems.appendChild(div);
+
+  });
+
+  document.getElementById("itemTotal").innerText =
+    `₹${total}`;
+
+  document.getElementById("grandTotal").innerText =
+    `₹${total + 40 + 20}`;
+
+}
+
+function placeOrder(){
+
+  if(cart.length === 0){
+
+    alert("Please add items to cart first!");
+
+    return;
+  }
+
+  alert(
+    "🎉 Order Placed Successfully!\n\nYour delicious food is being prepared."
+  );
+
+}
+
+</script>
+
+</section>
+
+<!-- MENU -->
+<!-- =========================
+     CHAI & CHASKA - PREMIUM MENU SECTION
+     Paste inside your website
+========================= -->
+
+<section id="menu" class="menu-section">
+  <div class="menu-container">
+
+    <div class="menu-header">
+      <h4>Our Special Menu</h4>
+      <h2>Chai • Burgers • Noodles • Juices</h2>
+      <p>
+        Freshly prepared snacks and beverages with authentic taste.
+      </p>
+    </div>
+
+    <!-- CATEGORY BUTTONS -->
+    <div class="menu-tabs">
+      <button class="tab-btn active" data-tab="burger">🍔 Burgers</button>
+      <button class="tab-btn" data-tab="noodles">🍜 Noodles</button>
+      <button class="tab-btn" data-tab="chai">☕ Masala Chai</button>
+      <button class="tab-btn" data-tab="juice">🥤 Fresh Juices</button>
+    </div>
+
+    <!-- ================= BURGER SECTION ================= -->
+    <div class="menu-content active" id="burger">
+
+      <div class="menu-category">
+        <h3>Veg Burgers</h3>
+
+        <div class="menu-grid">
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Classic Veg Burger</h4>
+              <p>Fresh veggie patty with cheese and crispy lettuce.</p>
+              <span>₹99</span>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Paneer Tikka Burger</h4>
+              <p>Loaded with spicy paneer tikka and creamy sauce.</p>
+              <span>₹129</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <h3>Non-Veg Burgers</h3>
+
+        <div class="menu-grid">
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1520072959219-c595dc870360?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Chicken Crunch Burger</h4>
+              <p>Crispy chicken fillet with spicy mayo.</p>
+              <span>₹149</span>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Double Chicken Burger</h4>
+              <p>Double juicy chicken patty with extra cheese.</p>
+              <span>₹199</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= NOODLES SECTION ================= -->
+    <div class="menu-content" id="noodles">
+
+      <div class="menu-category">
+        <h3>Veg Noodles</h3>
+
+        <div class="menu-grid">
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Hakka Noodles</h4>
+              <p>Classic street-style hakka noodles with veggies.</p>
+              <span>₹119</span>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Schezwan Noodles</h4>
+              <p>Spicy schezwan flavor with crunchy vegetables.</p>
+              <span>₹139</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <h3>Non-Veg Noodles</h3>
+
+        <div class="menu-grid">
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Chicken Noodles</h4>
+              <p>Hot noodles tossed with juicy chicken pieces.</p>
+              <span>₹169</span>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Egg Noodles</h4>
+              <p>Street-style egg noodles with special sauces.</p>
+              <span>₹149</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CHAI SECTION ================= -->
+    <div class="menu-content" id="chai">
+
+      <div class="menu-category">
+        <h3>Masala Chai Specials</h3>
+
+        <div class="menu-grid">
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Classic Masala Chai</h4>
+              <p>Traditional Indian tea with rich spices.</p>
+              <span>₹30</span>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Ginger Elaichi Chai</h4>
+              <p>Refreshing chai infused with ginger & cardamom.</p>
+              <span>₹40</span>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Kulhad Chai</h4>
+              <p>Desi style tea served in traditional kulhad.</p>
+              <span>₹50</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= JUICE SECTION ================= -->
+    <div class="menu-content" id="juice">
+
+      <div class="menu-category">
+        <h3>Fresh Fruit Juices</h3>
+
+        <div class="menu-grid">
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Mango Juice</h4>
+              <p>Fresh Alphonso mango juice served chilled.</p>
+              <span>₹80</span>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1600271886742-f049cd5bba3f?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Orange Juice</h4>
+              <p>Vitamin-rich fresh orange juice.</p>
+              <span>₹70</span>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Watermelon Juice</h4>
+              <p>Refreshing watermelon cooler for summer vibes.</p>
+              <span>₹60</span>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1622484212850-eb596d769edc?q=80&w=1200&auto=format&fit=crop" alt="">
+            <div class="card-content">
+              <h4>Mixed Fruit Juice</h4>
+              <p>Blend of seasonal fruits with natural sweetness.</p>
+              <span>₹90</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#0f0f0f;
+  color:#fff;
+}
+
+.menu-section{
+  padding:80px 8%;
+  background:linear-gradient(to bottom,#111,#1b1b1b);
+}
+
+.menu-header{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.menu-header h4{
+  color:#ff9800;
+  font-size:22px;
+  margin-bottom:10px;
+}
+
+.menu-header h2{
+  font-size:48px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.menu-header p{
+  color:#bbb;
+  font-size:18px;
+}
+
+.menu-tabs{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:50px;
+}
+
+.tab-btn{
+  padding:14px 28px;
+  border:none;
+  background:#1f1f1f;
+  color:#fff;
+  border-radius:50px;
+  cursor:pointer;
+  font-size:17px;
+  transition:0.4s;
+  font-weight:600;
+}
+
+.tab-btn:hover,
+.tab-btn.active{
+  background:linear-gradient(45deg,#ff9800,#ff5722);
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(255,152,0,0.4);
+}
+
+.menu-content{
+  display:none;
+}
+
+.menu-content.active{
+  display:block;
+}
+
+.menu-category{
+  margin-bottom:60px;
+}
+
+.menu-category h3{
+  font-size:32px;
+  margin-bottom:25px;
+  color:#ffb74d;
+}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.menu-card{
+  background:#1c1c1c;
+  border-radius:20px;
+  overflow:hidden;
+  transition:0.5s;
+  position:relative;
+}
+
+.menu-card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 15px 35px rgba(255,152,0,0.3);
+}
+
+.menu-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:20px;
+}
+
+.card-content h4{
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.card-content p{
+  color:#bbb;
+  line-height:1.6;
+  margin-bottom:15px;
+}
+
+.card-content span{
+  color:#ff9800;
+  font-size:22px;
+  font-weight:700;
+}
+
+@media(max-width:768px){
+
+  .menu-header h2{
+    font-size:34px;
+  }
+
+  .menu-category h3{
+    font-size:26px;
+  }
+
+}
+
+</style>
+
+<script>
+
+const tabs = document.querySelectorAll(".tab-btn");
+const contents = document.querySelectorAll(".menu-content");
+
+tabs.forEach(tab => {
+
+  tab.addEventListener("click", () => {
+
+    tabs.forEach(btn => btn.classList.remove("active"));
+    contents.forEach(content => content.classList.remove("active"));
+
+    tab.classList.add("active");
+
+    document.getElementById(tab.dataset.tab)
+      .classList.add("active");
+
+  });
+
+});
+
+</script>
+
+<section id="menu">
+
+<div class="title">
+<h2>Our Signature Menu</h2>
+
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="about">
+
+<img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=1200&auto=format&fit=crop">
+
+<div class="about-text">
+
+<h2>Why People Love Us</h2>
+
+<p>
+At Chai & Chaska, every item is crafted to create
+an unforgettable food experience with rich taste,
+luxury ambience and artistic presentation.
+</p>
+
+<p>
+The animated atmosphere and premium visuals
+make your visit more than just dining —
+it's an experience.
+</p>
+
+<a href="#contact" class="btn">Visit Today</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="contact">
+
+<h2>Visit Chai & Chaska</h2>
+
+<p>📍 muzaffarpur, Bihar, India</p>
+<p>📞 +91 9876543210</p>
+<p>📧 hello@chaiandchaska.com</p>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Chai & Chaska • Crafted With Creativity
+</footer>
+
+</body>
+</html>
+<!-- =========================================
+     CHAI & CHASKA - ADVANCED ORDERING SYSTEM
+     Premium Food Ordering UI
+     Paste into your website
+========================================= -->
+
+<section class="order-system">
+
+  <div class="order-container">
+
+    <!-- LEFT SIDE -->
+    <div class="food-section">
+
+      <div class="section-title">
+        <h2>Order Your Favorite Food</h2>
+        <p>Fast delivery • Fresh food • Secure payment</p>
+      </div>
+
+      <div class="food-grid">
+
+        <!-- ITEM 1 -->
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="food-info">
+            <h3>Classic Veg Burger</h3>
+            <p>Cheese, lettuce, crispy patty & spicy sauce</p>
+
+            <div class="food-bottom">
+              <span>₹99</span>
+              <button onclick="addToCart('Classic Veg Burger',99)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 2 -->
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1520072959219-c595dc870360?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="food-info">
+            <h3>Chicken Burger</h3>
+            <p>Juicy crispy chicken burger with cheese</p>
+
+            <div class="food-bottom">
+              <span>₹149</span>
+              <button onclick="addToCart('Chicken Burger',149)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 3 -->
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="food-info">
+            <h3>Veg Hakka Noodles</h3>
+            <p>Street-style noodles with fresh vegetables</p>
+
+            <div class="food-bottom">
+              <span>₹119</span>
+              <button onclick="addToCart('Veg Hakka Noodles',119)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 4 -->
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="food-info">
+            <h3>Masala Chai</h3>
+            <p>Traditional Indian tea with rich spices</p>
+
+            <div class="food-bottom">
+              <span>₹30</span>
+              <button onclick="addToCart('Masala Chai',30)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 5 -->
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="food-info">
+            <h3>Mango Juice</h3>
+            <p>Fresh alphonso mango juice served chilled</p>
+
+            <div class="food-bottom">
+              <span>₹80</span>
+              <button onclick="addToCart('Mango Juice',80)">
+                Add +
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE CART -->
+    <div class="cart-section">
+
+      <div class="cart-header">
+        <h2>Your Order</h2>
+      </div>
+
+      <div id="cartItems" class="cart-items">
+        <p class="empty-cart">No items added yet</p>
+      </div>
+
+      <!-- BILL -->
+      <div class="bill-section">
+
+        <div class="bill-row">
+          <span>Item Total</span>
+          <span id="itemTotal">₹0</span>
+        </div>
+
+        <div class="bill-row">
+          <span>Delivery Fee</span>
+          <span>₹40</span>
+        </div>
+
+        <div class="bill-row">
+          <span>GST & Charges</span>
+          <span>₹20</span>
+        </div>
+
+        <div class="bill-row total">
+          <span>Total Amount</span>
+          <span id="grandTotal">₹0</span>
+        </div>
+
+      </div>
+
+      <!-- CUSTOMER DETAILS -->
+      <div class="customer-form">
+
+        <h3>Delivery Details</h3>
+
+        <input type="text" placeholder="Full Name">
+        <input type="tel" placeholder="Phone Number">
+        <textarea placeholder="Full Delivery Address"></textarea>
+
+      </div>
+
+      <!-- PAYMENT -->
+      <div class="payment-section">
+
+        <h3>Select Payment Method</h3>
+
+        <label class="payment-option">
+          <input type="radio" name="payment" checked>
+          <span>💳 Credit / Debit Card</span>
+        </label>
+
+        <label class="payment-option">
+          <input type="radio" name="payment">
+          <span>📱 UPI Payment</span>
+        </label>
+
+        <label class="payment-option">
+          <input type="radio" name="payment">
+          <span>💵 Cash on Delivery</span>
+        </label>
+
+      </div>
+
+      <!-- BUTTON -->
+      <button class="place-order-btn" onclick="placeOrder()">
+        Proceed To Payment
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#111;
+  color:#fff;
+}
+
+.order-system{
+  padding:60px 5%;
+  background:linear-gradient(to bottom,#111,#1b1b1b);
+}
+
+.order-container{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:40px;
+}
+
+/* LEFT */
+
+.section-title{
+  margin-bottom:40px;
+}
+
+.section-title h2{
+  font-size:42px;
+  color:#fff;
+}
+
+.section-title p{
+  color:#bbb;
+  margin-top:10px;
+}
+
+.food-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.food-card{
+  background:#1d1d1d;
+  border-radius:20px;
+  overflow:hidden;
+  transition:.4s;
+}
+
+.food-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 15px 30px rgba(255,152,0,.3);
+}
+
+.food-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.food-info{
+  padding:20px;
+}
+
+.food-info h3{
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.food-info p{
+  color:#aaa;
+  line-height:1.6;
+  margin-bottom:18px;
+}
+
+.food-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.food-bottom span{
+  color:#ff9800;
+  font-size:24px;
+  font-weight:700;
+}
+
+.food-bottom button{
+  padding:10px 18px;
+  border:none;
+  background:linear-gradient(45deg,#ff9800,#ff5722);
+  color:#fff;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+
+.food-bottom button:hover{
+  transform:scale(1.05);
+}
+
+/* CART */
+
+.cart-section{
+  background:#1b1b1b;
+  padding:30px;
+  border-radius:25px;
+  position:sticky;
+  top:20px;
+  height:max-content;
+  box-shadow:0 10px 25px rgba(0,0,0,.5);
+}
+
+.cart-header h2{
+  font-size:32px;
+  margin-bottom:25px;
+}
+
+.cart-items{
+  margin-bottom:25px;
+}
+
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:15px;
+  padding-bottom:10px;
+  border-bottom:1px solid #333;
+}
+
+.empty-cart{
+  color:#888;
+}
+
+.bill-section{
+  margin-top:20px;
+  border-top:1px solid #333;
+  padding-top:20px;
+}
+
+.bill-row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:15px;
+  color:#ddd;
+}
+
+.bill-row.total{
+  font-size:22px;
+  font-weight:700;
+  color:#ff9800;
+}
+
+.customer-form{
+  margin-top:35px;
+}
+
+.customer-form h3{
+  margin-bottom:20px;
+}
+
+.customer-form input,
+.customer-form textarea{
+  width:100%;
+  margin-bottom:15px;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#262626;
+  color:#fff;
+  font-size:15px;
+}
+
+.customer-form textarea{
+  height:90px;
+  resize:none;
+}
+
+.payment-section{
+  margin-top:25px;
+}
+
+.payment-section h3{
+  margin-bottom:20px;
+}
+
+.payment-option{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:#262626;
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:12px;
+  cursor:pointer;
+}
+
+.place-order-btn{
+  width:100%;
+  margin-top:30px;
+  padding:16px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(45deg,#ff9800,#ff5722);
+  color:#fff;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.place-order-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 25px rgba(255,152,0,.4);
+}
+
+/* MOBILE */
+
+@media(max-width:992px){
+
+  .order-container{
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .section-title h2{
+    font-size:32px;
+  }
+
+  .cart-header h2{
+    font-size:28px;
+  }
+
+}
+
+</style>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+function addToCart(name, price){
+
+  cart.push({name, price});
+
+  total += price;
+
+  updateCart();
+
+}
+
+function updateCart(){
+
+  const cartItems = document.getElementById("cartItems");
+
+  cartItems.innerHTML = "";
+
+  if(cart.length === 0){
+
+    cartItems.innerHTML =
+      '<p class="empty-cart">No items added yet</p>';
+
+    return;
+  }
+
+  cart.forEach(item => {
+
+    const div = document.createElement("div");
+
+    div.classList.add("cart-item");
+
+    div.innerHTML = `
+      <span>${item.name}</span>
+      <span>₹${item.price}</span>
+    `;
+
+    cartItems.appendChild(div);
+
+  });
+
+  document.getElementById("itemTotal").innerText =
+    `₹${total}`;
+
+  document.getElementById("grandTotal").innerText =
+    `₹${total + 40 + 20}`;
+
+}
+
+function placeOrder(){
+
+  if(cart.length === 0){
+
+    alert("Please add items to cart first!");
+
+    return;
+  }
+
+  alert(
+    "🎉 Order Placed Successfully!\n\nYour delicious food is being prepared."
+  );
+
+}
+
+</script>
